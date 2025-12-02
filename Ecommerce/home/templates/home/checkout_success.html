@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #000000, #1b1b1b);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .success-card {
+            background: #111;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+            padding: 40px 50px;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .success-icon {
+            font-size: 4rem;
+            color: #00ff80;
+            margin-bottom: 15px;
+        }
+        .success-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .success-text {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #00ff80;
+            margin-bottom: 20px;
+        }
+        .btn-home {
+            background: #00ff80;
+            color: #000;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-home:hover {
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-card">
+        <div class="success-icon">
+            <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <h2 class="success-title">Order Placed Successfully!</h2>
+        <p class="success-text">Thank you for shopping with us. Your order has been confirmed and will be processed soon.</p>
+
+        {% if order %}
+        <p class="order-id">Order ID: <strong>#{{ order.id }}</strong></p>
+        {% endif %}
+
+        <a href="{% url 'index' %}" class="btn-home">
+            <i class="bi bi-house-door-fill"></i> Continue Shopping
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
